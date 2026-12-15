@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "defaults": {
+    "history_limit": 50000,
+    "base_index": 1
+  },
+  "layouts": {
+    "logs": {
+      "session": "logs-dev",
+      "description": "tail nginx access and error logs side by side",
+      "windows": [
+        { "name": "access", "command": "tail -F /var/log/nginx/access.log" },
+        { "name": "errors", "command": "tail -F /var/log/nginx/error.log" },
+        { "name": "shell", "command": "" }
+      ]
+    },
+    "ops": {
+      "session": "ops",
+      "description": "status checks and rate sampling",
+      "windows": [
+        { "name": "status", "command": "watch -n 5 nginx -t" },
+        { "name": "rates", "command": "tail -F /var/log/nginx/access.log" },
+        { "name": "scratch", "command": "" }
+      ]
+    },
+    "review": {
+      "description": "single window with a notes pane",
+      "windows": [
+        { "name": "notes", "command": "less +F /var/log/nginx/error.log" },
+        { "name": "shell", "command": "" }
+      ]
+    }
+  }
+}
